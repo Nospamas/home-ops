@@ -38,7 +38,7 @@ spec:
           seed-http:
             image: &image
               repository: ghcr.io/home-operations/home-assistant
-              tag: 2026.10.4@sha256:0fa107b398ab3fd3c3f7f8e215705579b5e77a30f5cb2e542aa74a7bdd2c4d5b
+              tag: 2026.12.0@sha256:e637c3bf473647e851fbd6e59bb8600e80db2ebf09cc00769f5f789fa093020b
             command: ["/bin/sh", "/seed/seed-http.sh"]
             securityContext: &securityContext
               allowPrivilegeEscalation: false
