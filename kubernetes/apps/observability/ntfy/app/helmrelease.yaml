@@ -53,6 +53,11 @@ spec:
               NTFY_ENABLE_SIGNUP: 'false'
               NTFY_ENABLE_LOGIN: 'false'
               NTFY_BEHIND_PROXY: 'false'
+              # ntfy-alertmanager publishes one request per alert (alert-mode
+              # single), so a node failure's alert burst blew through the
+              # per-visitor request limit and got 429s. Exempt in-cluster
+              # publishers (pod CIDRs); tailnet clients stay rate-limited.
+              NTFY_VISITOR_REQUEST_LIMIT_EXEMPT_HOSTS: 10.42.0.0/16,fd00:10:42::/56
               NTFY_LOG_LEVEL: info
             probes:
               liveness: &probes
