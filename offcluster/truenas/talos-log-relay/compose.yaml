@@ -13,9 +13,9 @@ services:
       - "6051:6051" # Talos services (machine.logging)
       - "9598:9598" # Prometheus metrics
     volumes:
-      - /mnt/Storage/talos-logs/config:/etc/vector:ro
-      - /mnt/Storage/talos-logs/data:/var/lib/vector
-      - /mnt/Storage/talos-logs/archive:/archive
+      - /mnt/Storage/app-data/talos-log-relay/config:/etc/vector:ro
+      - /mnt/Storage/app-data/talos-log-relay/data:/var/lib/vector
+      - /mnt/Storage/app-data/talos-log-relay/archive:/archive
 
   prune:
     image: busybox:1.38.0
@@ -31,4 +31,4 @@ services:
         sleep 86400;
         done
     volumes:
-      - /mnt/Storage/talos-logs/archive:/archive
+      - /mnt/Storage/app-data/talos-log-relay/archive:/archive
