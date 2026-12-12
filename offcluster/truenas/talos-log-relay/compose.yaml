@@ -7,6 +7,7 @@ services:
     user: "568:568"
     command: ["--config", "/etc/vector/vector.yaml"]
     environment:
+      VECTOR_DANGEROUSLY_ALLOW_ENV_VAR_INTERPOLATION: "true"
       VICTORIALOGS_URL: https://logs.example.com # set to logs.<SECRET_DOMAIN>
     ports:
       - "6050:6050" # Talos kernel (KmsgLogConfig)
