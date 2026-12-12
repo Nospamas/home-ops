@@ -45,6 +45,14 @@ transforms:
       del(.source_ip)
       del(.port)
 
+  # Permissive SELinux AVC flood; archive keeps it
+  drop_avc_noise:
+    type: filter
+    inputs:
+      - talos
+    condition: |
+      !(.service == "auditd" && match(to_string(.msg) ?? "", r'^type=(AVC|SYSCALL|PATH|CWD|PROCTITLE|EOE) '))
+
 sinks:
   archive:
     type: file
@@ -59,7 +67,7 @@ sinks:
   victorialogs:
     type: http
     inputs:
-      - talos
+      - drop_avc_noise
     uri: ${VICTORIALOGS_URL}/insert/jsonline?_stream_fields=node,service&_msg_field=msg&_time_field=talos-time
     method: post
     compression: gzip
