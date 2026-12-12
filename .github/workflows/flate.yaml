@@ -27,7 +27,9 @@ jobs:
         id: changed-files
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
-          files: kubernetes/**
+          files: |
+            kubernetes/**
+            .github/workflows/flate.yaml
 
   flate:
     name: Flate Test
@@ -47,10 +49,38 @@ jobs:
         with:
           cache: true
 
+      # SOPS-encrypted cluster-secrets is unreadable here; without stand-in values
+      # flate skips every Kustomization that substitutes from it.
+      - name: Generate placeholder cluster-secrets
+        run: |
+          src=kubernetes/components/common/sops/cluster-secrets.sops.yaml
+          i=0
+          {
+            echo "stringData:"
+            for k in $(yq '.stringData | keys | .[]' "$src"); do
+              i=$((i+1))
+              case "$k" in
+                IP6_*) v="2001:db8::$i" ;;
+                IP_*) v="192.0.2.$i" ;;
+                *DOMAIN) v="example.com" ;;
+                CLUSTER_TIMEZONE) v="Etc/UTC" ;;
+                *_URL) v="https://example.com" ;;
+                *) v="placeholder" ;;
+              esac
+              echo "  $k: \"$v\""
+            done
+          } > "$RUNNER_TEMP/data.yaml"
+          for dir in kubernetes/apps/*/; do
+            ns=$(basename "$dir")
+            echo "---"
+            printf 'apiVersion: v1\nkind: Secret\nmetadata:\n  name: cluster-secrets\n  namespace: %s\n' "$ns"
+            cat "$RUNNER_TEMP/data.yaml"
+          done > "$RUNNER_TEMP/cluster-secrets.yaml"
+
       # Rendered diffs are konflate's job (it posts a PR comment + commit status);
       # CI is only the validation gate.
       - name: Test
-        run: flate test all --path kubernetes/flux/cluster
+        run: flate test all --path kubernetes/flux/cluster --supply "$RUNNER_TEMP/cluster-secrets.yaml"
 
   flate-status:
     name: Flate Success
