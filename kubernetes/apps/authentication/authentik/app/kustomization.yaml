@@ -20,6 +20,7 @@ configMapGenerator:
       - ./resources/grafana.yaml
       - ./resources/home-assistant.yaml
       - ./resources/immich.yaml
+      - ./resources/nextcloud.yaml
       - ./resources/ldap.yaml
       - ./resources/embedded-outpost.yaml
 generatorOptions:

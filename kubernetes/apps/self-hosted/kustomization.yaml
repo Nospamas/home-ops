@@ -13,5 +13,6 @@ resources:
   - ./home-assistant/ks.yaml
   - ./immich/ks.yaml
   - ./it-tools/ks.yaml
+  - ./nextcloud/ks.yaml
   - ./palworld/ks.yaml
   - ./syncthing/ks.yaml

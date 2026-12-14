@@ -1,0 +1,107 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app nextcloud-databases
+  namespace: &namespace self-hosted
+spec:
+  interval: 1h
+  path: ./kubernetes/apps/self-hosted/nextcloud/cluster
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: *namespace
+  dependsOn:
+    - name: dragonfly
+      namespace: database
+    - name: cnpg-crds
+      namespace: database
+    - name: openebs
+      namespace: storage
+  postBuild:
+    substitute:
+      APP: nextcloud
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
+      CNPG_VERSION: 17.6-bookworm
+      CNPG_LIMITS_MEMORY_HUGEPAGES: "0"
+  components:
+    - ../../../../components/cnpg/backup
+    - ../../../../components/dragonfly
+  healthChecks:
+    - apiVersion: &dragonflyVersion dragonflydb.io/v1alpha1
+      kind: &dragonflyKind Dragonfly
+      name: dragonfly-nextcloud
+      namespace: *namespace
+    - apiVersion: &postgresVersion postgresql.cnpg.io/v1
+      kind: &postgresKind Cluster
+      name: postgres-nextcloud
+      namespace: *namespace
+  healthCheckExprs:
+    - apiVersion: *dragonflyVersion
+      kind: *dragonflyKind
+      failed: status.phase != 'ready' && status.phase != 'Ready'
+      current: status.phase == 'ready' || status.phase == 'Ready'
+    - apiVersion: *postgresVersion
+      kind: *postgresKind
+      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')
+      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
+  timeout: 15m
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  patches:
+    - target:
+        kind: Cluster
+      patch: |
+        apiVersion: postgresql.cnpg.io/v1
+        kind: Cluster
+        metadata:
+          name: postgres-${APP}
+        spec:
+          bootstrap:
+            initdb:
+              database: nextcloud
+              owner: nextcloud-postgres
+              secret:
+                name: nextcloud-db
+          managed:
+            roles:
+            - name: nextcloud-postgres
+              ensure: present
+              passwordSecret:
+                name: nextcloud-db
+              login: true
+              # superuser makes Nextcloud create its own role
+              superuser: false
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app nextcloud
+  namespace: &namespace self-hosted
+spec:
+  interval: 1h
+  dependsOn:
+    - name: nextcloud-databases
+  path: ./kubernetes/apps/self-hosted/nextcloud/app
+  components:
+    - ../../../../components/volsync
+  postBuild:
+    substitute:
+      APP: *app
+      VOLSYNC_CAPACITY: 5Gi
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: *namespace
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age

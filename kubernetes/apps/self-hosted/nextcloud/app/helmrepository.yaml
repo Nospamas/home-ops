@@ -1,0 +1,10 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: nextcloud
+  # Renovate needs explicit namespace
+  namespace: self-hosted
+spec:
+  interval: 24h
+  url: https://nextcloud.github.io/helm/
