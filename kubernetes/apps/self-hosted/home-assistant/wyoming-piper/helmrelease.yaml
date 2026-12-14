@@ -36,7 +36,7 @@ spec:
             # Voices download into /data on first use.
             args:
               - --voice
-              - en_US-lessac-medium
+              - en_GB-alba-medium
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
