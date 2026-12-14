@@ -4,7 +4,8 @@ kind: VirtualMachine
 metadata:
   name: ubuntu-dev
 spec:
-  runStrategy: RerunOnFailure
+  # Longhorn RWX remounts stop the VM cleanly
+  runStrategy: Always
   template:
     metadata:
       labels:

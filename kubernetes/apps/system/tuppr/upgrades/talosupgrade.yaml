@@ -6,10 +6,12 @@ metadata:
   name: talos
 spec:
   talos:
-    # renovate: datasource=docker depName=ghcr.io/siderolabs/installer
-    version: v1.13.12
+    # renovate: datasource=docker depName=ghcr.io/siderolabs/talosctl
+    version: v1.14.8
   policy:
     rebootMode: powercycle
+    # Headroom for ubuntu-dev live migration
+    drainTimeout: 15m
   healthChecks:
     - apiVersion: volsync.backube/v1alpha1
       kind: ReplicationSource
