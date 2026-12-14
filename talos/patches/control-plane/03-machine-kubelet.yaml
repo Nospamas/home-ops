@@ -10,13 +10,6 @@ machine:
           - rbind
           - rshared
           - rw
-      - destination: /var/mnt/host-ssd/
-        type: bind
-        source: /var/mnt/host-ssd/
-        options:
-          - rbind
-          - rshared
-          - rw
 ---
 apiVersion: v1alpha1
 kind: SysctlConfig
