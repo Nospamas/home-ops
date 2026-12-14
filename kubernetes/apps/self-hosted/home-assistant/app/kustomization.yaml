@@ -9,6 +9,7 @@ configMapGenerator:
   - name: home-assistant-configmap
     files:
       - ./resources/configuration.yaml
+      - ./resources/custom-sentences.yaml
       - ./resources/http.json
       - ./resources/seed-http.sh
 configurations:

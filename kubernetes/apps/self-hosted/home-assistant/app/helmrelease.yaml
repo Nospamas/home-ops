@@ -178,6 +178,8 @@ spec:
             app: &config-mount
               - path: /config/configuration.yaml
                 subPath: configuration.yaml
+              - path: /config/custom_sentences/en/heating.yaml
+                subPath: custom-sentences.yaml
             code-server: *config-mount
       data:
         existingClaim: *app

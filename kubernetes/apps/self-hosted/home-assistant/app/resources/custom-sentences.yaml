@@ -1,0 +1,16 @@
+---
+language: en
+intents:
+  SetHeating:
+    data:
+      - sentences:
+          - "(turn|crank|put|bump|set) (up|down) [the] (heat|heating) [in] [the] {area} to {temperature} [degrees]"
+          - "(set|put|turn) [the] (heat|heating) [in] [the] {area} to {temperature} [degrees]"
+          - "(set|turn|put) [the] {area} (heat|heating|thermostat|temperature) to {temperature} [degrees]"
+          - "(heat|warm) [up] [the] {area} to {temperature} [degrees]"
+          - "make [the] {area} {temperature} degrees"
+lists:
+  temperature:
+    range:
+      from: 5
+      to: 30

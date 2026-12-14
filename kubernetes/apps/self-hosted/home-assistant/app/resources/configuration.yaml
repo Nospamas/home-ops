@@ -17,6 +17,35 @@ openid:
 
 wake_on_lan:
 
+# Sentences in custom_sentences/en/heating.yaml
+intent_script:
+  SetHeating:
+    action:
+      - variables:
+          heaters: >-
+            {{ states.climate
+               | selectattr('attributes.hvac_modes', 'defined')
+               | selectattr('attributes.hvac_modes', 'contains', 'heat')
+               | map(attribute='entity_id')
+               | select('in', area_entities(area))
+               | list }}
+      - if: "{{ heaters | count > 0 }}"
+        then:
+          - action: climate.set_temperature
+            target:
+              entity_id: "{{ heaters }}"
+            data:
+              temperature: "{{ temperature }}"
+      - variables:
+          result:
+            count: "{{ heaters | count }}"
+      - stop: ""
+        response_variable: result
+    speech:
+      text: >-
+        {% if action_response.count | int > 0 %}Heating in the {{ area }} set to {{ temperature }} degrees
+        {%- else %}There's no heater in the {{ area }}{% endif %}
+
 automation: !include automations.yaml
 script: []
 scene: []
