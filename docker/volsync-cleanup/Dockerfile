@@ -1,11 +1,15 @@
 FROM debian:13-slim
 
+ARG TARGETARCH
+# renovate: datasource=github-releases depName=kubernetes/kubernetes
+ARG KUBECTL_VERSION=v1.36.4
+
 # Install kubectl, jq, and other dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     jq \
     ca-certificates \
-    && curl -sLO "https://dl.k8s.io/release/v1.31.4/bin/linux/amd64/kubectl" \
+    && curl -fsSLO "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/${TARGETARCH}/kubectl" \
     && chmod +x kubectl \
     && mv kubectl /usr/local/bin/ \
     && apt-get remove -y curl \

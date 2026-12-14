@@ -36,10 +36,24 @@
       allowedVersions: "<1.10.0",
     },
     {
-      description: "Talos 1.13 supports Kubernetes <=1.36; raise with each Talos minor",
+      description: "Talos 1.14 supports Kubernetes <=1.37; raise with each Talos minor",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/siderolabs/kubelet"],
-      allowedVersions: "<1.37.0",
+      allowedVersions: "<1.38.0",
+    },
+    {
+      description: "kubectl repo tags are v0.x; track Kubernetes releases, same cap as kubelet",
+      matchManagers: ["mise"],
+      matchDepNames: ["aqua:kubernetes/kubectl"],
+      overrideDatasource: "github-releases",
+      overridePackageName: "kubernetes/kubernetes",
+      allowedVersions: "<1.38.0",
+    },
+    {
+      description: "Annotated kubectl pins (volsync-cleanup image), same cap as kubelet",
+      matchManagers: ["custom.regex"],
+      matchDepNames: ["kubernetes/kubernetes"],
+      allowedVersions: "<1.38.0",
     },
     {
       description: "Vendored operator manifests are version-pinned as a whole file",
@@ -194,6 +208,7 @@
         "/(^|/).+\\.env(?:\\.j2)?$/",
         "/(^|/).+\\.sh(?:\\.j2)?$/",
         "/(^|/).+\\.ya?ml(?:\\.j2)?$/",
+        "/(^|/)Dockerfile$/",
       ],
       matchStrings: [
         // # renovate: datasource=github-releases depName=k3s-io/k3s
