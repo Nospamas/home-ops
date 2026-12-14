@@ -1,22 +1,23 @@
 ---
-machine:
-  nodeLabels:
-    longhorn-manager: "manager"
-    longhorn-driver: "driver"
-    longhorn-ui: "ui"
-    node.longhorn.io/create-default-disk: 'config'
-  nodeAnnotations:
-    node.longhorn.io/default-disks-config: '[{
-        "name":"longhorn-nvme",
-        "path":"/var/mnt/host-nvme/",
-        "storageReserved":0,
-        "tags": ["ultra-fast", "ssd"],
-        "allowScheduling":true
-      },
-      {
-        "name":"longhorn-ssd",
-        "path":"/var/mnt/host-ssd/",
-        "storageReserved":0,
-        "tags": ["fast", "ssd"],
-        "allowScheduling":true
-      }]'
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  longhorn-manager: "manager"
+  longhorn-driver: "driver"
+  longhorn-ui: "ui"
+  node.longhorn.io/create-default-disk: 'config'
+annotations:
+  node.longhorn.io/default-disks-config: '[{
+      "name":"longhorn-nvme",
+      "path":"/var/mnt/host-nvme/",
+      "storageReserved":0,
+      "tags": ["ultra-fast", "ssd"],
+      "allowScheduling":true
+    },
+    {
+      "name":"longhorn-ssd",
+      "path":"/var/mnt/host-ssd/",
+      "storageReserved":0,
+      "tags": ["fast", "ssd"],
+      "allowScheduling":true
+    }]'

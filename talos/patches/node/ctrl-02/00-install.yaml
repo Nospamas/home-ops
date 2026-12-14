@@ -1,5 +1,6 @@
-# talhelper dropped `transport: usb`; empty selector preserved
 ---
-machine:
-  install:
-    diskSelector: {}
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.serial == "7VR00F2Z"

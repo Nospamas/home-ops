@@ -1,5 +1,6 @@
 ---
-machine:
-  install:
-    diskSelector:
-      serial: "23253E802750"
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.serial == "23253E802750"

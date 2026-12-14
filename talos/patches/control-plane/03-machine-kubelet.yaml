@@ -1,8 +1,6 @@
 # kubelet mounts for control-plane
 ---
 machine:
-  sysctls:
-    vm.nr_hugepages: "2048"
   kubelet:
     extraMounts:
       - destination: /var/mnt/host-nvme/
@@ -19,3 +17,8 @@ machine:
           - rbind
           - rshared
           - rw
+---
+apiVersion: v1alpha1
+kind: SysctlConfig
+params:
+  vm.nr_hugepages: "2048"

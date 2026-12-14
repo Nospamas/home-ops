@@ -1,5 +1,6 @@
 ---
-machine:
-  nodeLabels:
-    longhorn-driver: "driver"
-    longhorn-manager: "manager"
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  longhorn-driver: "driver"
+  longhorn-manager: "manager"

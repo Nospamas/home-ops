@@ -44,6 +44,10 @@ spec:
       enabled: false
     hubble:
       enabled: true
+      tls:
+        auto:
+          # helm method never renews certs
+          method: cronJob
       metrics:
         enabled:
           - dns:query

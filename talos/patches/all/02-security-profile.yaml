@@ -1,0 +1,9 @@
+---
+# Upgrade default; untested with Longhorn iSCSI
+apiVersion: v1alpha1
+kind: SecurityProfileConfig
+workloadIsolation: false
+---
+apiVersion: v1alpha1
+kind: FilesystemTrimConfig
+$patch: delete

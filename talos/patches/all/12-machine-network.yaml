@@ -1,7 +1,8 @@
 ---
-machine:
-  network:
-    disableSearchDomain: true
-    nameservers:
-      - 192.168.2.254
-      - 192.168.0.51
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 192.168.2.254
+  - address: 192.168.0.51
+searchDomains:
+  disableDefault: true

@@ -11,3 +11,4 @@
 - [Media download share layout](media-storage.md) — flat `/downloads` share (no category subfolders), 4015 downloading group, unpackerr specifics
 - [KubeVirt cross-version migration](kubevirt-cross-version-migration.md) — host-model CPU breaks launcher-version migration; workloadUpdateMethods empty on purpose; restart VMs via kubectl proxy + PUT
 - [VM disk RWX/NFS not sparse](vm-disk-rwx-nfs-not-sparse.md) — RWX Longhorn = NFS share-manager, disk.img can't be sparse, PVC pinned ~94%, fstrim no-op; ~20G stranded past vda3
+- [Talos 1.14 config](talos-114-config.md) — why machine.kubelet stays v1alpha1 (local PVs need rw /var/mnt), deleted generated docs, offline render harness

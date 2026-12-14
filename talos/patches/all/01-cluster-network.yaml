@@ -1,11 +1,14 @@
 ---
-cluster:
-  network:
-    cni:
-      name: none
-    podSubnets:
-      - 10.42.0.0/16
-      - fd00:10:42::/56
-    serviceSubnets:
-      - 10.43.0.0/16
-      - fd00:10:43::/112
+apiVersion: v1alpha1
+kind: KubeNetworkConfig
+podSubnets:
+  - 10.42.0.0/16
+  - fd00:10:42::/56
+serviceSubnets:
+  - 10.43.0.0/16
+  - fd00:10:43::/112
+---
+# Cilium is the CNI
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
