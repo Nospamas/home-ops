@@ -17,7 +17,7 @@ spec:
     remediation:
       retries: 3
   values:
-    # https://github.com/longhorn/longhorn/blob/v1.9.1/chart/values.yaml
+    # https://github.com/longhorn/longhorn/blob/v1.13.0/chart/values.yaml
     longhornManager:
       nodeSelector:
         longhorn-manager: "manager"
@@ -39,12 +39,11 @@ spec:
       defaultDataLocality: best-effort
       defaultLonghornStaticStorageClass: longhorn-fast
       defaultReplicaCount: 3
-      guaranteedEngineManagerCPU: 20
-      guaranteedReplicaManagerCPU: 20
       nodeDrainPolicy: allow-if-replica-is-stopped
       nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
-      orphanAutoDeletion: true
-      replicaAutoBalance: true
+      orphanResourceAutoDeletion: replica-data;instance
+      orphanResourceAutoDeletionGracePeriod: 300
+      replicaAutoBalance: best-effort
       storageMinimalAvailablePercentage: 1
       storageReservedPercentageForDefaultDisk: 10
     ingress:
