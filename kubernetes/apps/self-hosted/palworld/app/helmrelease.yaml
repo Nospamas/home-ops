@@ -26,7 +26,7 @@ spec:
             image:
               repository: ghcr.io/thijsvanloef/palworld-server-docker
               # renovate: datasource=docker depName=ghcr.io/thijsvanloef/palworld-server-docker
-              tag: v2.8.1@sha256:86fc7470949f6fcc931cb6443f61facc79bacc09e3f40d46e628d9e1ef6e56cd
+              tag: v2.8.3@sha256:dc140f4bc177ea5ccbf14df9658cb2c4bb42756d2986f7a59830740bc1ea4a97
             env:
               TZ: ${CLUSTER_TIMEZONE}
               PUID: "1000"
