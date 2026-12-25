@@ -95,6 +95,7 @@ spec:
     substitute:
       APP: *app
       VOLSYNC_CAPACITY: 5Gi
+      VOLSYNC_SCHEDULE: "25 2/4 * * *"
   prune: true
   sourceRef:
     kind: GitRepository

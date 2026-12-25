@@ -88,7 +88,7 @@ spec:
       VOLSYNC_ACCESSMODES: ReadWriteOnce
       VOLSYNC_STORAGECLASS: longhorn-fast
       VOLSYNC_SNAPSHOTCLASS: longhorn
-      VOLSYNC_SCHEDULE: "0 * * * *"
+      VOLSYNC_SCHEDULE: "10 2/4 * * *"
   prune: true
   sourceRef:
     kind: GitRepository
@@ -121,6 +121,7 @@ spec:
     substitute:
       APP: *app
       VOLSYNC_CAPACITY: 1Gi
+      VOLSYNC_SCHEDULE: "20 2/4 * * *"
       VOLSYNC_STORAGECLASS: longhorn-ultra-fast
   prune: true
   sourceRef:
@@ -154,7 +155,7 @@ spec:
       VOLSYNC_ACCESSMODES: ReadWriteOnce
       VOLSYNC_STORAGECLASS: longhorn-fast
       VOLSYNC_SNAPSHOTCLASS: longhorn
-      VOLSYNC_SCHEDULE: "0 * * * *"
+      VOLSYNC_SCHEDULE: "15 2/4 * * *"
   prune: true
   sourceRef:
     kind: GitRepository

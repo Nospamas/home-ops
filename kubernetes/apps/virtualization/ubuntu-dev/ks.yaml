@@ -30,7 +30,7 @@ spec:
       VOLSYNC_CACHE_METADATA_MB: "53760"
       VOLSYNC_CACHE_CONTENT_MB: "15360"
       VOLSYNC_ACCESSMODES: ReadWriteMany
-      VOLSYNC_SCHEDULE: "0 0/12 * * *"
+      VOLSYNC_SCHEDULE: "47 10 * * *"
       VOLSYNC_HOURLY: "4"
   prune: true
   retryInterval: 2m

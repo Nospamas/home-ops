@@ -22,7 +22,7 @@ spec:
       VOLSYNC_ACCESSMODES: ReadWriteOnce
       VOLSYNC_STORAGECLASS: longhorn-fast
       VOLSYNC_SNAPSHOTCLASS: longhorn
-      VOLSYNC_SCHEDULE: "0 0/4 * * *"
+      VOLSYNC_SCHEDULE: "25 1/4 * * *"
       VOLSYNC_HOURLY: "6"
   prune: true
   sourceRef:

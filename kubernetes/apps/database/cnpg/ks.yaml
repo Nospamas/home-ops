@@ -113,6 +113,7 @@ spec:
     substitute:
       APP: *app
       VOLSYNC_CAPACITY: 2Gi
+      VOLSYNC_SCHEDULE: "10 0/4 * * *"
   components:
     - ../../../../components/volsync
   decryption:

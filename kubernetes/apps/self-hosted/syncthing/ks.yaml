@@ -22,6 +22,7 @@ spec:
       APP: *app
       VOLSYNC_ACCESSMODES: ReadWriteMany
       VOLSYNC_CAPACITY: 1Gi
+      VOLSYNC_SCHEDULE: "30 2/4 * * *"
   prune: true
   sourceRef:
     kind: GitRepository
@@ -53,7 +54,7 @@ spec:
       APP: *app
       VOLSYNC_ACCESSMODES: ReadWriteMany
       VOLSYNC_CAPACITY: 50Gi
-      VOLSYNC_SCHEDULE: "0 0/4 * * *"
+      VOLSYNC_SCHEDULE: "47 2/12 * * *"
       VOLSYNC_HOURLY: "6"
   prune: true
   sourceRef:
