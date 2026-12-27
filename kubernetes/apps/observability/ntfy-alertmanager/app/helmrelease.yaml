@@ -118,8 +118,9 @@ spec:
 
             cache {
                 type memory
-                duration 24h
-                cleanup-interval 1h
+                # duration + cleanup-interval must stay below repeatInterval
+                duration 6h
+                cleanup-interval 10m
             }
 
     persistence:

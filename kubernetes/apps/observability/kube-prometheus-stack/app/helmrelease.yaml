@@ -166,6 +166,19 @@ spec:
                 for: 15m
                 labels:
                   severity: critical
+      node-cordon-rules:
+        groups:
+          - name: node-cordon
+            rules:
+              - alert: NodeCordonedTooLong
+                annotations:
+                  summary: Node {{ $labels.node }} has been cordoned for over 2 hours.
+                  description: Pods pinned to this node cannot schedule. Check for a failed or stalled upgrade before uncordoning.
+                expr: max by (node) (kube_node_spec_unschedulable) == 1
+                # Exceeds tuppr's 100m upgrade job deadline
+                for: 2h
+                labels:
+                  severity: warning
       oom-rules:
         groups:
           - name: oom

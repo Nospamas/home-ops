@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cnpg
+spec:
+  groups:
+    - name: cnpg.rules
+      rules:
+        - alert: CNPGClusterDegraded
+          # Assumes every cluster has a replica
+          expr: max by (namespace, job) (cnpg_pg_replication_streaming_replicas) < 1
+          for: 1h
+          annotations:
+            summary: Postgres cluster {{ $labels.job }} has had no streaming replica for an hour
+          labels:
+            severity: warning
+        - alert: CNPGBackupStale
+          # cnpg_collector_* stays 0 with barman plugin
+          expr: |-
+            time() - max by (namespace, job) (
+              barman_cloud_cloudnative_pg_io_last_available_backup_timestamp
+            ) > 26 * 60 * 60
+          for: 1h
+          annotations:
+            summary: Postgres cluster {{ $labels.job }} was last backed up {{ $value | humanizeDuration }} ago
+          labels:
+            severity: critical

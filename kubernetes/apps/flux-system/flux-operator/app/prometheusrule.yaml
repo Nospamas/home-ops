@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: flux-operator
+spec:
+  groups:
+    - name: flux.rules
+      rules:
+        - alert: FluxResourceNotReady
+          expr: |-
+            max by (kind, exported_namespace, name) (
+              flux_resource_info{kind=~"Kustomization|HelmRelease", ready!="True", suspended!="True"}
+            ) > 0
+          # Outlasts one failed 1h reconcile
+          for: 90m
+          annotations:
+            summary: Flux {{ $labels.kind }} {{ $labels.exported_namespace }}/{{ $labels.name }} has not been Ready for 90 minutes
+          labels:
+            severity: warning
