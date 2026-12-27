@@ -12,11 +12,6 @@ spec:
   driftDetection:
     ignore:
       - paths: [/spec/replicas]
-  # Remove once immich-charts#428 ships
-  install:
-    disableSchemaValidation: true
-  upgrade:
-    disableSchemaValidation: true
   valuesFrom:
     - &valuesFrom
       targetPath: immich.configuration.oauth.clientId

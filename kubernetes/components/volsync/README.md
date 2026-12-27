@@ -19,7 +19,7 @@ VOLSYNC_SNAPSHOTCLASS: (default=longhorn)
 VOLSYNC_SCHEDULE: (default='40 3/4 * * *') Every 4 hours. Always set it: see the schedule slots below.
 VOLSYNC_SNAP_ACCESSMODES: (default=ReadWriteOnce)
 VOLSYNC_CACHE_ACCESSMODES: (default=ReadWriteOnce)
-VOLSYNC_HOURLY: (default=24) Newest snapshots to keep, at most one per hour: 4 days at 4-hourly, 12 days at 12-hourly
+VOLSYNC_HOURLY: (default=24) Keeps at most one snapshot per hour for the last 24 hours: 6 at 4-hourly, 2 at 12-hourly
 VOLSYNC_DAILY: (default=7) Dailies for one week
 
 ## Schedule slots (UTC)
