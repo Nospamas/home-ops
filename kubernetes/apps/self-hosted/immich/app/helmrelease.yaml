@@ -64,8 +64,8 @@ spec:
             enabled: true
             keepLastAmount: 14
         ffmpeg:
-          accel: qsv
-          accelDecode: true
+          accel: disabled
+          accelDecode: false
           preset: slow
           targetResolution: original
           transcode: required
