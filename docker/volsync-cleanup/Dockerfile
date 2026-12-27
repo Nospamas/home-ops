@@ -2,7 +2,7 @@ FROM debian:13-slim
 
 ARG TARGETARCH
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-ARG KUBECTL_VERSION=v1.36.4
+ARG KUBECTL_VERSION=v1.37.4
 
 # Install kubectl, jq, and other dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
