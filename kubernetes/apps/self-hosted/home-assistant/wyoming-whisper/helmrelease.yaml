@@ -70,7 +70,8 @@ spec:
         type: persistentVolumeClaim
         accessMode: ReadWriteOnce
         size: 5Gi
-        storageClass: longhorn-single
+        storageClass: longhorn-ultra-fast
+        suffix: data
         globalMounts:
           - path: /data
       tmp:
