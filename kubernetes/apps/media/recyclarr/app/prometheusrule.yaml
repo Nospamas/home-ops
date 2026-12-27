@@ -1,0 +1,20 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: recyclarr
+spec:
+  groups:
+    - name: recyclarr.rules
+      rules:
+        - alert: RecyclarrSyncStale
+          expr: |-
+            time() - max by (namespace, cronjob) (
+              kube_cronjob_status_last_successful_time{job="kube-state-metrics", namespace="media", cronjob="recyclarr"}
+            ) > 50 * 60 * 60
+          for: 15m
+          annotations:
+            summary: Recyclarr has not synced successfully for {{ $value | humanizeDuration }}
+          labels:
+            severity: warning
