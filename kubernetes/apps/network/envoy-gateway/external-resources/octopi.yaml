@@ -47,7 +47,14 @@ spec:
     namespace: network
     sectionName: https
   rules:
-  - backendRefs:
+  - filters:
+    # OctoPi ignores our X-Forwarded-Proto
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        set:
+        - name: X-Scheme
+          value: https
+    backendRefs:
     - group: ""
       kind: Service
       name: octopi
