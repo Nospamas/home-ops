@@ -7,6 +7,4 @@ resources:
 - ./helmrelease.yaml
 - ./httproute.yaml
 - ./storageclass-fast.yaml
-- ./storageclass-single.yaml
-- ./storageclass-single-ssd.yaml
 - ./storageclass-ultra-fast.yaml
